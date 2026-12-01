@@ -1,0 +1,22 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.kotlin/
+# secrets
+keystore.properties
+*.keystore
+*.jks
+
+# Firebase client config (project-specific; keep out of the repo)
+google-services.json
+GoogleService-Info.plist
+.env*
+*.pem
+*.p12
+node_modules/
+LOCAL-NOTES.md
+mcp/dist/

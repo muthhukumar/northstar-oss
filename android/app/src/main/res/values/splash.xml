@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash themes, one per palette × mode, so the splash matches the app's chosen look.
+     MainActivity picks the one for the next launch with SplashScreen.setSplashScreenTheme (Android 13+). -->
+<resources>
+    <color name="splash_northstar_auto_bg">#F7F7F5</color>
+    <color name="splash_geist_auto_bg">#FAFAFA</color>
+
+    <style name="Theme.Northstar.Splash.NorthstarNight" parent="Theme.Northstar.Starting" />
+    <style name="Theme.Northstar.Splash.NorthstarDay" parent="Theme.Northstar.Starting">
+        <item name="windowSplashScreenBackground">#F7F7F5</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_northstar_day</item>
+    </style>
+    <style name="Theme.Northstar.Splash.NorthstarAuto" parent="Theme.Northstar.Starting">
+        <item name="windowSplashScreenBackground">@color/splash_northstar_auto_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_northstar_auto</item>
+    </style>
+    <style name="Theme.Northstar.Splash.GeistNight" parent="Theme.Northstar.Starting">
+        <item name="windowSplashScreenBackground">#0A0A0A</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_geist_night</item>
+    </style>
+    <style name="Theme.Northstar.Splash.GeistDay" parent="Theme.Northstar.Starting">
+        <item name="windowSplashScreenBackground">#FAFAFA</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_geist_day</item>
+    </style>
+    <style name="Theme.Northstar.Splash.GeistAuto" parent="Theme.Northstar.Starting">
+        <item name="windowSplashScreenBackground">@color/splash_geist_auto_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_geist_auto</item>
+    </style>
+</resources>

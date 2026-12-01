@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="add" android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/shortcut_add" android:shortcutLongLabel="@string/shortcut_add">
+        <intent android:action="android.intent.action.VIEW" android:data="northstar://add"
+            android:targetPackage="@string/package_name" android:targetClass="com.muthukumar.northstar.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="search" android:enabled="true"
+        android:icon="@drawable/ic_shortcut_search"
+        android:shortcutShortLabel="@string/shortcut_search" android:shortcutLongLabel="@string/shortcut_search">
+        <intent android:action="android.intent.action.VIEW" android:data="northstar://search"
+            android:targetPackage="@string/package_name" android:targetClass="com.muthukumar.northstar.MainActivity" />
+    </shortcut>
+</shortcuts>

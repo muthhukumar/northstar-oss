@@ -1,0 +1,26 @@
+<!-- @dsCard group="Actions" height=230 subtitle="primary · secondary · ghost · destructive, with every state" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title><style>.demo-pressed{transform:scale(.98)}.demo-pressed::after{opacity:var(--state-pressed)!important}.demo-focus{outline:2px solid var(--focus-ring);outline-offset:2px}</style></head>
+<body>
+
+<div class="ns-pad ns-col">
+ <div class="ns-row-wrap">
+  <button class="ns-btn ns-btn--primary ns-interactive">Plan my day</button>
+  <button class="ns-btn ns-btn--secondary ns-interactive">Move all to today</button>
+  <button class="ns-btn ns-btn--ghost ns-interactive">Skip</button>
+  <button class="ns-btn ns-btn--destructive ns-interactive">Empty Trash</button>
+ </div>
+ <div class="ns-label">States: default · pressed · focused · disabled · loading</div>
+ <div class="ns-row-wrap">
+  <button class="ns-btn ns-btn--primary ns-interactive">Save</button>
+  <button class="ns-btn ns-btn--primary ns-interactive demo-pressed">Save</button>
+  <button class="ns-btn ns-btn--primary ns-interactive demo-focus">Save</button>
+  <button class="ns-btn ns-btn--primary ns-interactive" disabled>Save</button>
+  <button class="ns-btn ns-btn--primary ns-interactive" aria-busy="true"><svg class="ns-star-spin ns-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.44Q12.96 11.04 20.16 12Q12.96 12.96 12 20.16Q11.04 12.96 3.84 12Q11.04 11.04 12 1.44Z"/></svg>Saving</button>
+  <button class="ns-btn ns-btn--secondary ns-btn--sm ns-interactive">Compact (Mac)</button>
+ </div>
+</div>
+
+</body>
+</html>

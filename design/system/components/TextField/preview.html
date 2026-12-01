@@ -1,0 +1,15 @@
+<!-- @dsCard group="Inputs" height=330 subtitle="default · focused · error · disabled" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+
+<div class="ns-pad ns-col" style="max-width:380px">
+ <div class="ns-field"><label for="a">Email</label><input class="ns-input" id="a" type="email" placeholder="you@example.com"></div>
+ <div class="ns-field"><label for="b">Password · focused</label><input class="ns-input" id="b" type="password" value="northstar" style="box-shadow:inset 0 0 0 1px var(--accent-ink)"></div>
+ <div class="ns-field"><label for="c">Project name · error</label><input class="ns-input" id="c" value="Home" aria-invalid="true" aria-describedby="ce"><span class="ns-help ns-help--error" id="ce">You already have a project called Home.</span></div>
+ <div class="ns-field"><label for="d">Synced account · disabled</label><input class="ns-input" id="d" value="Signed in" disabled></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Northstar cover</title>
+<style>
+html,body{margin:0;background:var(--canvas)}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--canvas)}
+.cv svg{position:absolute;inset:0}
+.gold{fill:var(--accent)} .ink{fill:var(--text)} .soft{fill:var(--accent-soft)} .steel{fill:var(--line-strong)} .ground{fill:var(--canvas)}
+.t{position:absolute;left:48px;bottom:40px;max-width:440px}
+.t h1{margin:0;font:600 80px/.92 var(--font-sans);letter-spacing:-2.4px;color:var(--text)}
+.t p{margin:14px 0 0;font:400 14px/20px var(--font-sans);color:var(--text-secondary)}
+</style></head>
+<body>
+<div class="cv">
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<!-- blocks: accent (gold slab 136x216, radius-md), text (88x88), line-strong (104x88), accent-soft (208x184, bleeds right+bottom)
+     arrangement: one tall gold slab with satellites, bleeding off the top/right edges, all right of x=480
+     pattern: literal motif row, the four-point star as an astroid of four radius-sized arcs, "the north star shows up subtly", cut out of the slab, echoed at half and quarter size
+     scales: space-4 (16) gaps, space-18 (72) left inset, radius-md (14) corners, star radii 40/20/10 -->
+<rect class="gold" x="568" y="-14" width="136" height="230" rx="14"/>
+<path class="ground" d="M636 52 A40 40 0 0 0 676 92 A40 40 0 0 0 636 132 A40 40 0 0 0 596 92 A40 40 0 0 0 636 52 Z"/>
+<rect class="ink" x="720" y="-14" width="88" height="102" rx="14"/>
+<rect class="steel" x="824" y="-14" width="150" height="102" rx="14"/>
+<rect class="soft" x="720" y="104" width="254" height="198" rx="14"/>
+<path class="gold" d="M800 156 A20 20 0 0 0 820 176 A20 20 0 0 0 800 196 A20 20 0 0 0 780 176 A20 20 0 0 0 800 156 Z"/>
+<path class="gold" d="M880 222 A10 10 0 0 0 890 232 A10 10 0 0 0 880 242 A10 10 0 0 0 870 232 A10 10 0 0 0 880 222 Z"/>
+<rect class="steel" x="568" y="232" width="136" height="70" rx="14"/>
+</svg>
+<div class="t"><h1>Northstar</h1><p>Know what's next. A calm system for true black and one star.</p></div>
+</div>
+</body>
+</html>

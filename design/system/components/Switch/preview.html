@@ -1,0 +1,17 @@
+<!-- @dsCard group="Inputs" height=150 subtitle="Tap to toggle (ToggleOn / ToggleOff haptic)" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+
+<div class="ns-pad ns-col" style="max-width:380px;gap:4px">
+ <label style="display:flex;align-items:center;gap:16px;min-height:56px"><span style="flex:1">Roll overdue into Today<br><span class="ns-meta">Keeps unfinished tasks visible without nagging.</span></span><button class="ns-switch" role="switch" aria-checked="true" aria-label="Roll overdue into Today"></button></label>
+ <label style="display:flex;align-items:center;gap:16px;min-height:56px"><span style="flex:1">Daily planning reminder</span><button class="ns-switch" role="switch" aria-checked="false" aria-label="Daily planning reminder"></button><button class="ns-switch" role="switch" aria-checked="false" disabled aria-label="Disabled example"></button></label>
+</div>
+<script>
+function haptic(el, name){ var b=document.createElement('span'); b.textContent='haptic · '+name; b.style.cssText='position:fixed;right:12px;top:10px;font:500 11px/16px var(--font-mono);color:var(--accent-ink);background:var(--accent-soft);padding:3px 8px;border-radius:999px;transition:opacity .3s;z-index:9'; document.body.appendChild(b); setTimeout(function(){b.style.opacity=0},900); setTimeout(function(){b.remove()},1300); }
+function complete(btn, onDone){ var row=btn.closest('.ns-task')||btn.parentElement; var tgt=btn.closest('.ns-task')?row:btn; var done=!tgt.classList.contains('is-done'); if(!done){ tgt.classList.remove('is-done','is-settled','is-sparking'); btn.classList.remove('is-done','is-settled','is-sparking'); haptic(btn,'ToggleOff'); btn.setAttribute('aria-pressed','false'); return; }
+  haptic(btn,'Confirm'); btn.setAttribute('aria-pressed','true'); [tgt,btn].forEach(function(e){e.classList.add('is-done','is-sparking')}); setTimeout(function(){[tgt,btn].forEach(function(e){e.classList.add('is-settled')})},200); setTimeout(function(){[tgt,btn].forEach(function(e){e.classList.remove('is-sparking')})},600); if(onDone) setTimeout(function(){onDone(row)},1200); }
+document.querySelectorAll('.ns-switch').forEach(function(s){s.onclick=function(e){e.preventDefault();var on=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',on);haptic(s,on?'ToggleOn':'ToggleOff')}});</script>
+</body>
+</html>

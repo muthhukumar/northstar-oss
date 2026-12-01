@@ -1,0 +1,51 @@
+{
+  "about": "Recurrence and Today-order vectors shared by the Android (Kotlin) and MCP (TypeScript) implementations. Dates are yyyy-MM-dd. A rule matches Codec.encodeRule: freq, interval, mode, weekdays (Mon=1..Sun=7), monthDay (day, or n+weekday), end (date or count), occurrences, anchor. Selection tasks are all tagged; expect is the Today order a pick returns.",
+  "today": "2026-11-14",
+  "recurrences": [
+    { "name": "daily", "rule": { "freq": "daily" }, "anchor": "2026-11-14", "next": "2026-11-15" },
+    { "name": "every 3 days", "rule": { "freq": "daily", "interval": 3 }, "anchor": "2026-11-14", "next": "2026-11-17" },
+    { "name": "weekdays from Friday", "rule": { "freq": "daily", "weekdays": [1, 2, 3, 4, 5] }, "anchor": "2026-11-13", "next": "2026-11-16" },
+    { "name": "weekly later this week", "rule": { "freq": "weekly", "weekdays": [1, 4] }, "anchor": "2026-11-09", "next": "2026-11-12" },
+    { "name": "weekly wraps to Monday", "rule": { "freq": "weekly", "weekdays": [1, 4] }, "anchor": "2026-11-14", "next": "2026-11-16" },
+    { "name": "every 2 weeks", "rule": { "freq": "weekly", "interval": 2 }, "anchor": "2026-11-14", "next": "2026-11-28" },
+    { "name": "monthly clamps 31", "rule": { "freq": "monthly", "monthDay": { "day": 31 } }, "anchor": "2026-01-31", "next": "2026-02-28" },
+    { "name": "monthly last day", "rule": { "freq": "monthly", "monthDay": { "day": -1 } }, "anchor": "2026-01-15", "next": "2026-02-28" },
+    { "name": "monthly last Friday", "rule": { "freq": "monthly", "monthDay": { "n": -1, "weekday": 5 } }, "anchor": "2026-01-15", "next": "2026-02-27" },
+    { "name": "monthly second Monday", "rule": { "freq": "monthly", "monthDay": { "n": 2, "weekday": 1 } }, "anchor": "2026-01-15", "next": "2026-02-09" },
+    { "name": "yearly leap day", "rule": { "freq": "yearly" }, "anchor": "2024-02-29", "next": "2025-02-28" },
+    { "name": "yearly leap day returns", "rule": { "freq": "yearly", "interval": 4 }, "anchor": "2024-02-29", "next": "2028-02-29" },
+    { "name": "ends on a date", "rule": { "freq": "daily", "end": { "date": "2026-11-12" } }, "anchor": "2026-11-12", "next": null },
+    { "name": "counts occurrences", "rule": { "freq": "daily", "end": { "count": 3 }, "occurrences": 2 }, "anchor": "2026-11-12", "next": null }
+  ],
+  "afterCompletion": [
+    { "name": "daily overdue lands today", "rule": { "freq": "daily" }, "due": "2026-11-01", "completedOn": "2026-11-14", "next": "2026-11-14" },
+    { "name": "monthly overdue", "rule": { "freq": "monthly", "monthDay": { "day": 1 } }, "due": "2026-11-01", "completedOn": "2026-11-14", "next": "2026-12-01" },
+    { "name": "after completion counts from today", "rule": { "freq": "daily", "mode": "after", "interval": 3 }, "due": "2026-11-01", "completedOn": "2026-11-14", "next": "2026-11-17" }
+  ],
+  "descriptions": [
+    { "rule": { "freq": "daily" }, "text": "Daily" },
+    { "rule": { "freq": "daily", "interval": 3 }, "text": "Every 3 days" },
+    { "rule": { "freq": "daily", "weekdays": [1, 2, 3, 4, 5] }, "text": "Every weekday" },
+    { "rule": { "freq": "weekly", "weekdays": [4, 1] }, "text": "Weekly on Mon, Thu" },
+    { "rule": { "freq": "weekly", "interval": 2, "weekdays": [1, 4] }, "text": "Every 2 weeks on Mon, Thu" },
+    { "rule": { "freq": "monthly", "monthDay": { "day": 1 } }, "text": "Monthly on the 1st" },
+    { "rule": { "freq": "monthly", "monthDay": { "day": -1 } }, "text": "Monthly on the last day" },
+    { "rule": { "freq": "monthly", "monthDay": { "n": -1, "weekday": 5 } }, "text": "Monthly on the last Fri" },
+    { "rule": { "freq": "monthly", "monthDay": { "n": 2, "weekday": 1 } }, "text": "Monthly on the 2nd Mon" },
+    { "rule": { "freq": "yearly", "interval": 2 }, "text": "Every 2 years" },
+    { "rule": { "freq": "daily", "mode": "after" }, "text": "Daily after completion" },
+    { "rule": { "freq": "daily", "end": { "date": "2026-12-01" } }, "text": "Daily until 1 Dec 2026" },
+    { "rule": { "freq": "daily", "end": { "count": 5 } }, "text": "Daily · 5 times" }
+  ],
+  "selection": {
+    "tag": "claude",
+    "expect": ["star", "early-b", "early-a", "today-p1", "evening"],
+    "tasks": [
+      { "id": "star", "title": "the north star", "due": "2026-11-14", "priority": 3, "tags": ["claude"], "northStarOn": "2026-11-14", "order": 5 },
+      { "id": "early-a", "title": "due five days ago", "due": "2026-11-10", "priority": 2, "tags": ["claude"], "order": 2 },
+      { "id": "early-b", "title": "the oldest overdue", "due": "2026-11-09", "priority": 1, "tags": ["claude"], "order": 1 },
+      { "id": "today-p1", "title": "today, P1", "due": "2026-11-14", "priority": 1, "tags": ["claude"], "order": 3 },
+      { "id": "evening", "title": "this evening", "due": "2026-11-14", "priority": 1, "evening": true, "tags": ["claude"], "order": 4 }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Navigation" height=120 subtitle="Layout switcher, indicator on snappy spring" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+
+<div class="ns-pad"><div class="ns-seg" role="tablist" aria-label="Layout" id="s"><span class="ns-seg__ind" id="i"></span><button role="tab" aria-selected="true">List</button><button role="tab" aria-selected="false">Board</button><button role="tab" aria-selected="false">Calendar</button></div></div>
+<script>
+function haptic(el, name){ var b=document.createElement('span'); b.textContent='haptic · '+name; b.style.cssText='position:fixed;right:12px;top:10px;font:500 11px/16px var(--font-mono);color:var(--accent-ink);background:var(--accent-soft);padding:3px 8px;border-radius:999px;transition:opacity .3s;z-index:9'; document.body.appendChild(b); setTimeout(function(){b.style.opacity=0},900); setTimeout(function(){b.remove()},1300); }
+function complete(btn, onDone){ var row=btn.closest('.ns-task')||btn.parentElement; var tgt=btn.closest('.ns-task')?row:btn; var done=!tgt.classList.contains('is-done'); if(!done){ tgt.classList.remove('is-done','is-settled','is-sparking'); btn.classList.remove('is-done','is-settled','is-sparking'); haptic(btn,'ToggleOff'); btn.setAttribute('aria-pressed','false'); return; }
+  haptic(btn,'Confirm'); btn.setAttribute('aria-pressed','true'); [tgt,btn].forEach(function(e){e.classList.add('is-done','is-sparking')}); setTimeout(function(){[tgt,btn].forEach(function(e){e.classList.add('is-settled')})},200); setTimeout(function(){[tgt,btn].forEach(function(e){e.classList.remove('is-sparking')})},600); if(onDone) setTimeout(function(){onDone(row)},1200); }
+var s=document.getElementById('s'),ind=document.getElementById('i'),bs=s.querySelectorAll('button');function place(b){ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+(b.offsetLeft-3)+'px)'}bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b)});place(b);haptic(b,'SegmentTick')}});requestAnimationFrame(function(){place(bs[0])});</script>
+</body>
+</html>

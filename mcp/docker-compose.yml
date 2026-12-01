@@ -1,0 +1,27 @@
+# Always-on Northstar MCP server. Docker Desktop can start it at login and
+# `restart: unless-stopped` brings it back after a reboot.
+#
+#   cd mcp
+#   printf 'NORTHSTAR_MCP_TOKEN=%s\n' "$(openssl rand -hex 32)" > .env
+#   docker compose up -d --build
+#
+# The refresh token is written on the host by `node dist/cli.js login`; the container
+# mounts it read-only and never writes credentials.
+services:
+  northstar-mcp:
+    build: .
+    container_name: northstar-mcp
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7341:7341" # this Mac only
+    environment:
+      HOST: 0.0.0.0
+      PORT: "7341"
+      # A container is UTC unless told otherwise; set this to your calendar zone.
+      NORTHSTAR_TZ: ${NORTHSTAR_TZ:-Asia/Kolkata}
+      NORTHSTAR_AGENT: ${NORTHSTAR_AGENT:-claude}
+      NORTHSTAR_TAG: ${NORTHSTAR_TAG:-}
+      NORTHSTAR_MCP_TOKEN: ${NORTHSTAR_MCP_TOKEN:?create mcp/.env with a token, see README}
+      NORTHSTAR_MCP_CONFIG: /config/config.json
+    volumes:
+      - ${HOME}/.config/northstar-mcp:/config:ro

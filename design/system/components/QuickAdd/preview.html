@@ -1,0 +1,53 @@
+<!-- @dsCard group="Capture" height=300 subtitle="Type, and tokens highlight live; the preview shows what will be saved" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title><style>.ns-qa__bar svg{width:18px;height:18px}</style></head>
+<body>
+
+<div class="ns-pad">
+ <div class="ns-qa">
+  <div class="ns-qa__field"><div class="ns-qa__mirror" id="m" aria-hidden="true"></div><input class="ns-qa__input" id="q" aria-label="New task" placeholder="Add a task… try “tomorrow 6pm #home !p2”" value="Pay rent every 1st at 9am #home !p1 @bills" autocomplete="off" spellcheck="false"></div>
+  <div class="ns-qa__preview" id="pv" aria-live="polite"></div>
+  <div class="ns-qa__bar">
+   <span class="ns-chip"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span id="dest">Inbox</span></span>
+   <span class="grow"></span>
+   <button class="ns-btn ns-btn--ghost ns-btn--sm ns-interactive" aria-label="Voice"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+   <button class="ns-btn ns-btn--primary ns-btn--sm ns-interactive" id="save" aria-label="Save task" style="width:40px;padding:0"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
+  </div>
+ </div>
+</div>
+<script>
+function haptic(el, name){ var b=document.createElement('span'); b.textContent='haptic · '+name; b.style.cssText='position:fixed;right:12px;top:10px;font:500 11px/16px var(--font-mono);color:var(--accent-ink);background:var(--accent-soft);padding:3px 8px;border-radius:999px;transition:opacity .3s;z-index:9'; document.body.appendChild(b); setTimeout(function(){b.style.opacity=0},900); setTimeout(function(){b.remove()},1300); }
+function complete(btn, onDone){ var row=btn.closest('.ns-task')||btn.parentElement; var tgt=btn.closest('.ns-task')?row:btn; var done=!tgt.classList.contains('is-done'); if(!done){ tgt.classList.remove('is-done','is-settled','is-sparking'); btn.classList.remove('is-done','is-settled','is-sparking'); haptic(btn,'ToggleOff'); btn.setAttribute('aria-pressed','false'); return; }
+  haptic(btn,'Confirm'); btn.setAttribute('aria-pressed','true'); [tgt,btn].forEach(function(e){e.classList.add('is-done','is-sparking')}); setTimeout(function(){[tgt,btn].forEach(function(e){e.classList.add('is-settled')})},200); setTimeout(function(){[tgt,btn].forEach(function(e){e.classList.remove('is-sparking')})},600); if(onDone) setTimeout(function(){onDone(row)},1200); }
+
+var q=document.getElementById('q'),m=document.getElementById('m'),pv=document.getElementById('pv'),dest=document.getElementById('dest');
+var PROJECTS={home:'Home',work:'Work',trip:'Trip',health:'Health'};
+var R=[
+ ['repeat',/\bevery\s+(day|weekday|week|month|year|other\s+\w+|\d+(st|nd|rd|th)|(mon|tues|wednes|thurs|fri|satur|sun)day)(\s+after\s+completion)?\b/i],
+ ['deadline',/\bby\s+(today|tomorrow|mon|tue|wed|thu|fri|sat|sun|next\s+week)\w*\b/i],
+ ['date',/\b(today|tonight|tomorrow|this\s+weekend|next\s+week|someday|(next\s+)?(mon|tues|wednes|thurs|fri|satur|sun)day|in\s+\d+\s+(days?|weeks?))\b/i],
+ ['time',/\b(at\s+)?\d{1,2}(:\d{2})?\s?(am|pm)\b/i],
+ ['prio',/(^|\s)!p[1-4]\b/i],['project',/(^|\s)#\w+/],['tag',/(^|\s)@\w+/]];
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var last='';
+function parse(){var s=q.value,spans=[];R.forEach(function(r){var re=new RegExp(r[1].source,'gi'),x;while((x=re.exec(s))){var st=x.index+(x[0].length-x[0].replace(/^\s/,'').length);var en=x.index+x[0].length;if(!spans.some(function(o){return st<o[1]&&en>o[0]}))spans.push([st,en,r[0],s.slice(st,en)]);if(!re.global)break}});
+ spans.sort(function(a,b){return a[0]-b[0]});var h='',i=0,out={};
+ spans.forEach(function(p){h+=esc(s.slice(i,p[0]))+'<span class="ns-tok ns-tok--'+(p[2]=='time'?'date':p[2])+'">'+esc(p[3])+'</span>';i=p[1];(out[p[2]]=out[p[2]]||[]).push(p[3].trim())});
+ h+=esc(s.slice(i));m.innerHTML=h+'&#8203;';
+ var title=s;spans.slice().reverse().forEach(function(p){title=title.slice(0,p[0])+title.slice(p[1])});title=title.replace(/\s+/g,' ').trim();
+ var chips=[];
+ if(out.repeat){var r=out.repeat[0].replace(/^every\s+/i,'');var t=out.time?' at '+out.time[0].replace(/^at\s+/i,'').toUpperCase().replace(/(\d)(AM|PM)/,'$1 $2'):'';chips.push(['repeat','Every '+(/\d/.test(r)?r+' of the month':r)+t])}
+ else if(out.date||out.time){chips.push(['date',((out.date||['Today'])[0].replace(/^./,function(c){return c.toUpperCase()}))+(out.time?' · '+out.time[0].replace(/^at\s+/i,'').toUpperCase():'')])}
+ if(out.deadline)chips.push(['late','Deadline '+out.deadline[0].replace(/^by\s+/i,'')]);
+ if(out.prio)chips.push(['prio',out.prio[0].toUpperCase().replace('!','')]);
+ if(out.tag)out.tag.forEach(function(t){chips.push(['tag',t])});
+ var p=out.project?out.project[0].slice(1).toLowerCase():null;dest.textContent=p?(PROJECTS[p]||p):'Inbox';
+ var key=JSON.stringify(chips)+title; if(key===last)return; last=key;
+ pv.innerHTML='<span class="ns-chip" style="color:var(--text);animation:none">'+esc(title||'Untitled')+'</span>'+chips.map(function(c){var cls=c[0]=='date'||c[0]=='repeat'||c[0]=='prio'?' ns-chip--today':c[0]=='late'?' ns-chip--late':'';return '<span class="ns-chip'+cls+'">'+esc(c[1])+'</span>'}).join('');}
+q.addEventListener('input',parse);parse();
+document.getElementById('save').onclick=function(){haptic(this,'ContextClick');q.value='';parse();q.focus()};
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('save').click()}});
+</script>
+</body>
+</html>

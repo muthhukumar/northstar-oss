@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_description">Today\'s progress ring and next tasks. Tap a circle to complete.</string>
+    <string name="widget_quick_add_description">Add a task in one tap.</string>
+    <string name="shortcut_add">Add task</string>
+    <string name="shortcut_search">Search</string>
+    <string name="share_label">Add to Northstar</string>
+</resources>

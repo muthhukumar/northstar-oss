@@ -1,0 +1,32 @@
+{
+  "about": "Quick Add parser test vectors, shared by the Android (Kotlin) and Mac (TypeScript) parsers. 'today' is a Saturday. Omitted expect fields must be empty/null/false. repeat = freq:interval:mode[:weekdays|day=N].",
+  "today": "2026-11-14",
+  "destinations": ["home", "work", "Move-flat"],
+  "cases": [
+    { "input": "call bank", "expect": { "title": "call bank" } },
+    { "input": "Pay rent every 1st at 9am #home !p1", "expect": { "title": "Pay rent", "due": "2026-12-01", "time": "09:00", "priority": 1, "destination": "home", "repeat": "monthly:1:schedule:day=1" } },
+    { "input": "Dentist tomorrow 6pm", "expect": { "title": "Dentist", "due": "2026-11-15", "time": "18:00" } },
+    { "input": "Submit report by fri", "expect": { "title": "Submit report", "deadline": "2026-11-20" } },
+    { "input": "Renew passport start next week", "expect": { "title": "Renew passport", "start": "2026-11-16" } },
+    { "input": "Water plants every 3 days after done", "expect": { "title": "Water plants", "due": "2026-11-14", "repeat": "daily:3:after" } },
+    { "input": "Gym every mon, thu @health", "expect": { "title": "Gym", "due": "2026-11-16", "tags": ["health"], "repeat": "weekly:1:schedule:MONDAY,THURSDAY" } },
+    { "input": "Call mum tonight", "expect": { "title": "Call mum", "due": "2026-11-14", "evening": true } },
+    { "input": "Read book someday", "expect": { "title": "Read book", "someday": true } },
+    { "input": "Lunch with Sam 12 dec", "expect": { "title": "Lunch with Sam", "due": "2026-12-12" } },
+    { "input": "Lunch with Sam on dec 12th", "expect": { "title": "Lunch with Sam", "due": "2026-12-12" } },
+    { "input": "Pay invoice in 3 days !2", "expect": { "title": "Pay invoice", "due": "2026-11-17", "priority": 2 } },
+    { "input": "Plan the week next mon", "expect": { "title": "Plan the week", "due": "2026-11-16" } },
+    { "input": "Review fri", "expect": { "title": "Review", "due": "2026-11-20" } },
+    { "input": "Standup every weekday at 9:30", "expect": { "title": "Standup", "due": "2026-11-16", "time": "09:30", "repeat": "daily:1:schedule:MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY" } },
+    { "input": "Tax return 5/1", "expect": { "title": "Tax return", "due": "2027-01-05" } },
+    { "input": "Fix #bug in app", "expect": { "title": "Fix in app", "tags": ["bug"] } },
+    { "input": "Book movers #Move-flat", "expect": { "title": "Book movers", "destination": "Move-flat" } },
+    { "input": "Taxes every last day", "expect": { "title": "Taxes", "due": "2026-11-30", "repeat": "monthly:1:schedule:day=-1" } },
+    { "input": "Meet Alex at noon", "expect": { "title": "Meet Alex", "due": "2026-11-14", "time": "12:00" } },
+    { "input": "Pack boxes this weekend", "expect": { "title": "Pack boxes", "due": "2026-11-14" } },
+    { "input": "Retro every other week", "expect": { "title": "Retro", "due": "2026-11-14", "repeat": "weekly:2:schedule" } },
+    { "input": "Email 31/2", "expect": { "title": "Email 31/2" } },
+    { "input": "Ship it !p5", "expect": { "title": "Ship it !p5" } },
+    { "input": "Call Bob tomorrow and fri", "expect": { "title": "Call Bob and fri", "due": "2026-11-15" } }
+  ]
+}

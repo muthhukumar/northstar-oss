@@ -1,0 +1,2082 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Northstar design tokens. Single source of truth for Android (Compose) and macOS (Svelte). Default mode = night; daylight values live in $extensions['app.northstar.modes']. Modes: night ($value), daylight, geist-dark, geist-light (a Vercel Geist-inspired palette: monochrome primary, blue focus).",
+  "color": {
+    "$type": "color",
+    "canvas": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000"
+      },
+      "$description": "App background (true black on Night for OLED). Every screen starts here.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.9686,
+              0.9608
+            ],
+            "hex": "#f7f7f5"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0392,
+              0.0392,
+              0.0392
+            ],
+            "hex": "#0a0a0a"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9804,
+              0.9804,
+              0.9804
+            ],
+            "hex": "#fafafa"
+          }
+        }
+      }
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.0784,
+          0.0863
+        ],
+        "hex": "#141416"
+      },
+      "$description": "Cards, grouped lists, focused task row, input wells.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0667,
+              0.0667,
+              0.0667
+            ],
+            "hex": "#111111"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "raised": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.1098,
+          0.1216
+        ],
+        "hex": "#1c1c1f"
+      },
+      "$description": "Bottom sheets, menus, popovers, Mac sidebar.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.102,
+              0.102,
+              0.102
+            ],
+            "hex": "#1a1a1a"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "overlay": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1412,
+          0.1412,
+          0.1569
+        ],
+        "hex": "#242428"
+      },
+      "$description": "Command palette, dialogs, the dragged row while lifted.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.1216,
+              0.1216
+            ],
+            "hex": "#1f1f1f"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000",
+        "alpha": 0.702
+      },
+      "$description": "Dimmer behind sheets and dialogs (70% / 40%).",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0667,
+              0.0667,
+              0.0745
+            ],
+            "hex": "#111113",
+            "alpha": 0.4
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "hex": "#000000",
+            "alpha": 0.7
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "hex": "#000000",
+            "alpha": 0.32
+          }
+        }
+      }
+    },
+    "line-subtle": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.1176,
+          0.1333
+        ],
+        "hex": "#1e1e22"
+      },
+      "$description": "Hairline between list rows (1px / 0.5dp).",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9294,
+              0.9294,
+              0.9176
+            ],
+            "hex": "#ededea"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.102,
+              0.102,
+              0.102
+            ],
+            "hex": "#1a1a1a"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.949,
+              0.949,
+              0.949
+            ],
+            "hex": "#f2f2f2"
+          }
+        }
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.1647,
+          0.1843
+        ],
+        "hex": "#2a2a2f"
+      },
+      "$description": "Card and input borders; the edge that replaces shadows on Night.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8863,
+              0.8863,
+              0.8706
+            ],
+            "hex": "#e2e2de"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1804,
+              0.1804,
+              0.1804
+            ],
+            "hex": "#2e2e2e"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9216,
+              0.9216,
+              0.9216
+            ],
+            "hex": "#ebebeb"
+          }
+        }
+      }
+    },
+    "line-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3608,
+          0.3608,
+          0.4
+        ],
+        "hex": "#5c5c66"
+      },
+      "$description": "Control borders that must reach 3:1: switch track off, unchecked checklist box, text-field focus-less edge.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5569,
+              0.5569,
+              0.5333
+            ],
+            "hex": "#8e8e88"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4196,
+              0.4196,
+              0.4196
+            ],
+            "hex": "#6b6b6b"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5608,
+              0.5608,
+              0.5608
+            ],
+            "hex": "#8f8f8f"
+          }
+        }
+      }
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294,
+          0.9294,
+          0.9373
+        ],
+        "hex": "#ededef"
+      },
+      "$description": "Primary text and icons on canvas, surface, raised, overlay.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0667,
+              0.0667,
+              0.0745
+            ],
+            "hex": "#111113"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9294,
+              0.9294,
+              0.9294
+            ],
+            "hex": "#ededed"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0902,
+              0.0902,
+              0.0902
+            ],
+            "hex": "#171717"
+          }
+        }
+      }
+    },
+    "text-secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6314,
+          0.6314,
+          0.6667
+        ],
+        "hex": "#a1a1aa"
+      },
+      "$description": "Metadata, notes preview, section labels on canvas, surface, raised.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3333,
+              0.3333,
+              0.3647
+            ],
+            "hex": "#55555d"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6314,
+              0.6314,
+              0.6314
+            ],
+            "hex": "#a1a1a1"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.302,
+              0.302,
+              0.302
+            ],
+            "hex": "#4d4d4d"
+          }
+        }
+      }
+    },
+    "text-tertiary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5412,
+          0.5412,
+          0.5765
+        ],
+        "hex": "#8a8a93"
+      },
+      "$description": "Placeholders, timestamps, unchecked task circle. Still >= 4.5:1 on canvas/surface.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4196,
+              0.4196,
+              0.451
+            ],
+            "hex": "#6b6b73"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5608,
+              0.5608,
+              0.5608
+            ],
+            "hex": "#8f8f8f"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.451,
+              0.451,
+              0.451
+            ],
+            "hex": "#737373"
+          }
+        }
+      }
+    },
+    "text-disabled": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.2902,
+          0.3216
+        ],
+        "hex": "#4a4a52"
+      },
+      "$description": "Disabled labels only (WCAG-exempt). Never for information.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7059,
+              0.7059,
+              0.6902
+            ],
+            "hex": "#b4b4b0"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2706,
+              0.2706,
+              0.2706
+            ],
+            "hex": "#454545"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7882,
+              0.7882,
+              0.7882
+            ],
+            "hex": "#c9c9c9"
+          }
+        }
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.7569,
+          0.3059
+        ],
+        "hex": "#f2c14e"
+      },
+      "$description": "Star gold FILL: completed check, primary button, FAB, Today star, P1 flag fill, progress. Use sparingly: one gold thing per region.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.949,
+              0.7569,
+              0.3059
+            ],
+            "hex": "#f2c14e"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9294,
+              0.9294,
+              0.9294
+            ],
+            "hex": "#ededed"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0902,
+              0.0902,
+              0.0902
+            ],
+            "hex": "#171717"
+          }
+        }
+      }
+    },
+    "accent-ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.7569,
+          0.3059
+        ],
+        "hex": "#f2c14e"
+      },
+      "$description": "Gold as TEXT or thin icon on canvas/surface (Daylight darkens it to keep 4.5:1).",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5412,
+              0.3804,
+              0.0
+            ],
+            "hex": "#8a6100"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9294,
+              0.9294,
+              0.9294
+            ],
+            "hex": "#ededed"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0902,
+              0.0902,
+              0.0902
+            ],
+            "hex": "#171717"
+          }
+        }
+      }
+    },
+    "accent-pressed": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8667,
+          0.6667,
+          0.2078
+        ],
+        "hex": "#ddaa35"
+      },
+      "$description": "Pressed state of gold fills.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8784,
+              0.6824,
+              0.2275
+            ],
+            "hex": "#e0ae3a"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "hex": "#cccccc"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2196,
+              0.2196,
+              0.2196
+            ],
+            "hex": "#383838"
+          }
+        }
+      }
+    },
+    "accent-soft": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.1373,
+          0.0706
+        ],
+        "hex": "#2a2312"
+      },
+      "$description": "Tinted ground: today's calendar cell, selected nav item, the 'north star' task row.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9882,
+              0.9451,
+              0.8235
+            ],
+            "hex": "#fcf1d2"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.1216,
+              0.1216
+            ],
+            "hex": "#1f1f1f"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9216,
+              0.9216,
+              0.9216
+            ],
+            "hex": "#ebebeb"
+          }
+        }
+      }
+    },
+    "on-accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000"
+      },
+      "$description": "Text/icons on accent fills (black on gold in both themes, 12.5:1).",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "hex": "#000000"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0392,
+              0.0392,
+              0.0392
+            ],
+            "hex": "#0a0a0a"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "focus-ring": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.7569,
+          0.3059
+        ],
+        "hex": "#f2c14e"
+      },
+      "$description": "Keyboard/D-pad focus: 2px ring, 2px gap in the ground colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5412,
+              0.3804,
+              0.0
+            ],
+            "hex": "#8a6100"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3216,
+              0.6588,
+              1.0
+            ],
+            "hex": "#52a8ff"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.4078,
+              0.8392
+            ],
+            "hex": "#0068d6"
+          }
+        }
+      }
+    },
+    "danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.4196,
+          0.3686
+        ],
+        "hex": "#ff6b5e"
+      },
+      "$description": "Overdue dates, destructive actions, errors. Always paired with a word or icon.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7216,
+              0.1882,
+              0.1451
+            ],
+            "hex": "#b83025"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.3804,
+              0.4
+            ],
+            "hex": "#ff6166"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7961,
+              0.1647,
+              0.1843
+            ],
+            "hex": "#cb2a2f"
+          }
+        }
+      }
+    },
+    "danger-soft": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1804,
+          0.0824,
+          0.0706
+        ],
+        "hex": "#2e1512"
+      },
+      "$description": "Ground for error banners and the delete swipe track.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9882,
+              0.9137,
+              0.9059
+            ],
+            "hex": "#fce9e7"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1647,
+              0.0745,
+              0.0784
+            ],
+            "hex": "#2a1314"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.9216,
+              0.9216
+            ],
+            "hex": "#ffebeb"
+          }
+        }
+      }
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4784,
+          0.7216,
+          1.0
+        ],
+        "hex": "#7ab8ff"
+      },
+      "$description": "Offline, syncing, sync conflict, links in notes.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1412,
+              0.3882,
+              0.7216
+            ],
+            "hex": "#2463b8"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3216,
+              0.6588,
+              1.0
+            ],
+            "hex": "#52a8ff"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.4078,
+              0.8392
+            ],
+            "hex": "#0068d6"
+          }
+        }
+      }
+    },
+    "info-soft": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.1098,
+          0.1804
+        ],
+        "hex": "#0f1c2e"
+      },
+      "$description": "Ground for offline/conflict banners.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.9373,
+              0.9843
+            ],
+            "hex": "#e6effb"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0392,
+              0.1137,
+              0.2
+            ],
+            "hex": "#0a1d33"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9216,
+              0.9608,
+              1.0
+            ],
+            "hex": "#ebf5ff"
+          }
+        }
+      }
+    },
+    "priority-1": {
+      "$value": "{accent}",
+      "$description": "P1 flag (filled star-gold flag + gold check ring).",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": "{accent-ink}",
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.698,
+              0.1412
+            ],
+            "hex": "#ffb224"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6667,
+              0.302,
+              0.0
+            ],
+            "hex": "#aa4d00"
+          }
+        }
+      }
+    },
+    "priority-2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294,
+          0.9294,
+          0.9373
+        ],
+        "hex": "#ededef"
+      },
+      "$description": "P2 flag: bright neutral, outline flag.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0667,
+              0.0667,
+              0.0745
+            ],
+            "hex": "#111113"
+          },
+          "geist-dark": "{text}",
+          "geist-light": "{text}"
+        }
+      }
+    },
+    "priority-3": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5412,
+          0.5412,
+          0.5765
+        ],
+        "hex": "#8a8a93"
+      },
+      "$description": "P3 flag: dim neutral, outline flag.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4196,
+              0.4196,
+              0.451
+            ],
+            "hex": "#6b6b73"
+          },
+          "geist-dark": "{text-tertiary}",
+          "geist-light": "{text-tertiary}"
+        }
+      }
+    },
+    "project-sky": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4784,
+          0.7216,
+          1.0
+        ],
+        "hex": "#7ab8ff"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1843,
+              0.498,
+              0.851
+            ],
+            "hex": "#2f7fd9"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3216,
+              0.6588,
+              1.0
+            ],
+            "hex": "#52a8ff"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.4078,
+              0.8392
+            ],
+            "hex": "#0068d6"
+          }
+        }
+      }
+    },
+    "project-mint": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3725,
+          0.8275,
+          0.6902
+        ],
+        "hex": "#5fd3b0"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0745,
+              0.5412,
+              0.4235
+            ],
+            "hex": "#138a6c"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0392,
+              0.7804,
+              0.7059
+            ],
+            "hex": "#0ac7b4"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0235,
+              0.4784,
+              0.4314
+            ],
+            "hex": "#067a6e"
+          }
+        }
+      }
+    },
+    "project-lilac": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.702,
+          0.6157,
+          1.0
+        ],
+        "hex": "#b39dff"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4314,
+              0.3294,
+              0.851
+            ],
+            "hex": "#6e54d9"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.749,
+              0.4784,
+              0.9412
+            ],
+            "hex": "#bf7af0"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4706,
+              0.1255,
+              0.7373
+            ],
+            "hex": "#7820bc"
+          }
+        }
+      }
+    },
+    "project-rose": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.5608,
+          0.6941
+        ],
+        "hex": "#ff8fb1"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8392,
+              0.2706,
+              0.4784
+            ],
+            "hex": "#d6457a"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.3725,
+              0.5608
+            ],
+            "hex": "#f75f8f"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7686,
+              0.0824,
+              0.3843
+            ],
+            "hex": "#c41562"
+          }
+        }
+      }
+    },
+    "project-sand": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.851,
+          0.7216,
+          0.549
+        ],
+        "hex": "#d9b88c"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6039,
+              0.4588,
+              0.2745
+            ],
+            "hex": "#9a7546"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9451,
+              0.6314,
+              0.051
+            ],
+            "hex": "#f1a10d"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6667,
+              0.302,
+              0.0
+            ],
+            "hex": "#aa4d00"
+          }
+        }
+      }
+    },
+    "project-sage": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6118,
+          0.7882,
+          0.5412
+        ],
+        "hex": "#9cc98a"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3098,
+              0.5412,
+              0.2353
+            ],
+            "hex": "#4f8a3c"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3843,
+              0.7529,
+              0.451
+            ],
+            "hex": "#62c073"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1608,
+              0.4784,
+              0.2275
+            ],
+            "hex": "#297a3a"
+          }
+        }
+      }
+    },
+    "project-coral": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.5412,
+          0.3961
+        ],
+        "hex": "#ff8a65"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8314,
+              0.3333,
+              0.1804
+            ],
+            "hex": "#d4552e"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.3804,
+              0.4
+            ],
+            "hex": "#ff6166"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7961,
+              0.1647,
+              0.1843
+            ],
+            "hex": "#cb2a2f"
+          }
+        }
+      }
+    },
+    "project-slate": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6039,
+          0.6431,
+          0.698
+        ],
+        "hex": "#9aa4b2"
+      },
+      "$description": "Project/area colour.",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3686,
+              0.4157,
+              0.4784
+            ],
+            "hex": "#5e6a7a"
+          },
+          "geist-dark": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6314,
+              0.6314,
+              0.6314
+            ],
+            "hex": "#a1a1a1"
+          },
+          "geist-light": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4,
+              0.4,
+              0.4
+            ],
+            "hex": "#666666"
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Geist",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Geist Mono",
+        "ui-monospace",
+        "monospace"
+      ]
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "mobile": {
+      "display": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 34,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.7,
+            "unit": "px"
+          },
+          "lineHeight": 1.1765
+        },
+        "$description": "View titles (Today, Upcoming) on Android. (34/40)"
+      },
+      "title-1": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 28,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.5,
+            "unit": "px"
+          },
+          "lineHeight": 1.2143
+        },
+        "$description": "Task title in Task Detail; Insights hero number label. (28/34)"
+      },
+      "title-2": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 22,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.3,
+            "unit": "px"
+          },
+          "lineHeight": 1.2727
+        },
+        "$description": "Sheet titles, project headers. (22/28)"
+      },
+      "title-3": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 17,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.1,
+            "unit": "px"
+          },
+          "lineHeight": 1.4118
+        },
+        "$description": "Section headers inside a list, dialog titles. (17/24)"
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 15,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4667
+        },
+        "$description": "Task titles in lists, notes, all running text. (15/22)"
+      },
+      "body-strong": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 15,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4667
+        },
+        "$description": "Emphasis inside body; selected nav label. (15/22)"
+      },
+      "callout": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4286
+        },
+        "$description": "Secondary rows, settings descriptions. (14/20)"
+      },
+      "footnote": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.3846
+        },
+        "$description": "Task metadata line (date, project, tags). (13/18)"
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0.1,
+            "unit": "px"
+          },
+          "lineHeight": 1.3333
+        },
+        "$description": "Chips, timestamps, helper text. (12/16)"
+      },
+      "overline": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": 0.9,
+            "unit": "px"
+          },
+          "lineHeight": 1.2727
+        },
+        "$description": "UPPERCASE group labels (OVERDUE, THIS EVENING). (11/14)"
+      },
+      "mono": {
+        "$value": {
+          "fontFamily": "{font.mono}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4286
+        },
+        "$description": "Parsed tokens in Quick Add, keyboard shortcuts. (14/20)"
+      },
+      "numeral": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 48,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -1.2,
+            "unit": "px"
+          },
+          "lineHeight": 1.0833
+        },
+        "$description": "Insights hero numbers (tabular figures). (48/52)"
+      }
+    },
+    "desktop": {
+      "d-title": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 22,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.3,
+            "unit": "px"
+          },
+          "lineHeight": 1.2727
+        },
+        "$description": "View title in the Mac main pane. (22/28)"
+      },
+      "d-heading": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 15,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.1,
+            "unit": "px"
+          },
+          "lineHeight": 1.3333
+        },
+        "$description": "Section headers, inspector headings. (15/20)"
+      },
+      "d-body": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.3846
+        },
+        "$description": "Task rows, notes on Mac (compact density). (13/18)"
+      },
+      "d-meta": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.3333
+        },
+        "$description": "Row metadata, sidebar counts. (12/16)"
+      },
+      "d-overline": {
+        "$value": {
+          "fontFamily": "{font.sans}",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": 0.8,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Sidebar group labels. (10/14)"
+      },
+      "d-mono": {
+        "$value": {
+          "fontFamily": "{font.mono}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.3333
+        },
+        "$description": "Shortcuts in menus and the command palette. (12/16)"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "space-0": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "No gap."
+    },
+    "space-0-5": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Hairline nudges, icon-to-badge."
+    },
+    "space-1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Icon to label inside chips."
+    },
+    "space-2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Between chips; check to text on Mac."
+    },
+    "space-3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Check to title on Android; row vertical padding (compact)."
+    },
+    "space-4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Screen gutter on Android; card padding; row vertical padding (comfortable)."
+    },
+    "space-5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Sheet inner padding."
+    },
+    "space-6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Mac pane gutter; between groups."
+    },
+    "space-8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Between sections of a view."
+    },
+    "space-10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Empty-state block spacing."
+    },
+    "space-14": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Top of a view to its title (Android)."
+    },
+    "space-18": {
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$description": "Hero breathing room (Insights, onboarding)."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "touch-min": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Minimum touch target on Android (Material/TalkBack)."
+    },
+    "row-comfortable": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Task row min height, Android."
+    },
+    "row-compact": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Task row height, Mac."
+    },
+    "check-size": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Task circle diameter (hit area grows to 48)."
+    },
+    "fab-size": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Capture button."
+    },
+    "icon-sm": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Inline icons in metadata."
+    },
+    "icon-md": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Default icon."
+    },
+    "icon-lg": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Nav bar icons."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "radius-xs": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Tags, small chips, Mac sidebar selection."
+    },
+    "radius-sm": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Buttons, inputs, menu items."
+    },
+    "radius-md": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Cards, selected/focused rows, banners."
+    },
+    "radius-lg": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "FAB, quick-add composer, calendar day cell."
+    },
+    "radius-xl": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Bottom sheet top corners, dialogs."
+    },
+    "radius-full": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Task circle, pills, switches, avatars."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "elev-1": {
+      "$value": "0 0 0 1px #2A2A2F",
+      "$description": "Cards and inputs (a border on Night, a soft edge on Daylight). (CSS shorthand; generator expands to DTCG shadow objects)",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": "0 1px 2px #0000000F, 0 0 0 1px #E2E2DE"
+        }
+      }
+    },
+    "elev-2": {
+      "$value": "0 0 0 1px #2A2A2F, 0 8px 24px #00000099",
+      "$description": "Menus, popovers, snackbars. (CSS shorthand; generator expands to DTCG shadow objects)",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": "0 4px 16px #00000014, 0 0 0 1px #E2E2DE"
+        }
+      }
+    },
+    "elev-3": {
+      "$value": "0 0 0 1px #3A3A41, 0 16px 48px #000000CC",
+      "$description": "Sheets, dialogs, command palette. (CSS shorthand; generator expands to DTCG shadow objects)",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": "0 12px 40px #0000001F, 0 0 0 1px #E2E2DE"
+        }
+      }
+    },
+    "elev-drag": {
+      "$value": "0 0 0 1px #3A3A41, 0 18px 40px #000000E6",
+      "$description": "A task row while lifted for drag. (CSS shorthand; generator expands to DTCG shadow objects)",
+      "$extensions": {
+        "app.northstar.modes": {
+          "daylight": "0 16px 36px #00000029"
+        }
+      }
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "state-hover": {
+      "$value": 0.05,
+      "$description": "Hover layer (Mac only): text colour at 5% over the element."
+    },
+    "state-pressed": {
+      "$value": 0.1,
+      "$description": "Pressed layer: text colour at 10% (plus scale 0.98 on rows)."
+    },
+    "state-selected": {
+      "$value": 0.08,
+      "$description": "Selected (multi-select) layer, with the gold check visible."
+    },
+    "state-dragged": {
+      "$value": 0.16,
+      "$description": "Dragged layer while lifted."
+    },
+    "state-disabled": {
+      "$value": 0.38,
+      "$description": "Disabled content opacity."
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "instant": {
+      "$value": {
+        "value": 90,
+        "unit": "ms"
+      },
+      "$description": "Hover, press-down, colour swaps."
+    },
+    "fast": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "Chips toggling, check stroke, small fades."
+    },
+    "base": {
+      "$value": {
+        "value": 220,
+        "unit": "ms"
+      },
+      "$description": "Row collapse, list insert, snackbar in."
+    },
+    "slow": {
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "Screen transitions, sheet fade."
+    },
+    "deliberate": {
+      "$value": {
+        "value": 420,
+        "unit": "ms"
+      },
+      "$description": "Completion sparkle, onboarding, streak moments. Never for routine actions."
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "Things that move within the screen."
+    },
+    "enter": {
+      "$value": [
+        0.05,
+        0.7,
+        0.1,
+        1
+      ],
+      "$description": "Things arriving (decelerate)."
+    },
+    "exit": {
+      "$value": [
+        0.3,
+        0,
+        0.8,
+        0.15
+      ],
+      "$description": "Things leaving (accelerate); use with fast/base."
+    },
+    "linear": {
+      "$value": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "$description": "Progress and continuous rotation only."
+    }
+  },
+  "spring": {
+    "snappy": {
+      "$type": "app.northstar.spring",
+      "$value": {
+        "dampingRatio": 0.9,
+        "stiffness": 700
+      },
+      "$description": "Default UI spring: chips, toggles, row press release, tab indicator.",
+      "$extensions": {
+        "app.northstar.css": {
+          "duration": "350ms",
+          "easing": "linear(0, 0.0609, 0.1906, 0.3407, 0.4852, 0.6115, 0.7154, 0.7972, 0.8612, 0.9064, 0.9388, 0.9614, 0.9767, 0.9868, 0.9932, 0.9971, 0.9994, 1.0006, 1.0011, 1.0012, 1.0012, 1.001, 1.0008, 1.0007, 1)"
+        }
+      }
+    },
+    "bouncy": {
+      "$type": "app.northstar.spring",
+      "$value": {
+        "dampingRatio": 0.55,
+        "stiffness": 500
+      },
+      "$description": "Completion check pop, FAB press release. The only bouncy thing.",
+      "$extensions": {
+        "app.northstar.css": {
+          "duration": "621ms",
+          "easing": "linear(0, 0.1328, 0.414, 0.7046, 0.9294, 1.0629, 1.1196, 1.1202, 1.0912, 1.0537, 1.0215, 0.9989, 0.9873, 0.9843, 0.9866, 0.9909, 0.9955, 0.999, 1.001, 1.0019, 1.0019, 1.0014, 1.0008, 1.0003, 1)"
+        }
+      }
+    },
+    "gentle": {
+      "$type": "app.northstar.spring",
+      "$value": {
+        "dampingRatio": 1.0,
+        "stiffness": 380
+      },
+      "$description": "Sheets, screen/shared-element transitions, list reorder settle.",
+      "$extensions": {
+        "app.northstar.css": {
+          "duration": "510ms",
+          "easing": "linear(0, 0.0659, 0.2043, 0.354, 0.4959, 0.6137, 0.7111, 0.7854, 0.8435, 0.886, 0.9181, 0.9411, 0.9582, 0.9705, 0.979, 0.9853, 0.9896, 0.9927, 0.9949, 0.9965, 0.9975, 0.9983, 0.9988, 0.9992, 1)"
+        }
+      }
+    },
+    "drag": {
+      "$type": "app.northstar.spring",
+      "$value": {
+        "dampingRatio": 0.8,
+        "stiffness": 1500
+      },
+      "$description": "Follows the finger: dragged rows, swipe reveal, sheet drag.",
+      "$extensions": {
+        "app.northstar.css": {
+          "duration": "253ms",
+          "easing": "linear(0, 0.0701, 0.219, 0.3906, 0.5531, 0.6912, 0.7999, 0.8803, 0.9363, 0.973, 0.9952, 1.0072, 1.0127, 1.0138, 1.0127, 1.0106, 1.0082, 1.006, 1.0041, 1.0026, 1.0016, 1.0008, 1.0003, 1, 1)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Northstar: single-user. Every document lives under users/{uid}/ and only that signed-in user
+// can read or write it. Tasks get light validation so a buggy client can't write junk.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validTask() {
+      let t = request.resource.data;
+      return t.title is string && t.title.size() <= 2000
+        && t.status in ['open', 'done', 'skipped', 'trashed']
+        && t.priority is int && t.priority >= 1 && t.priority <= 4
+        && (!('notes' in t) || (t.notes is string && t.notes.size() <= 100000))
+        && (!('checklist' in t) || (t.checklist is list && t.checklist.size() <= 200))
+        && (!('activity' in t) || (t.activity is list && t.activity.size() <= 60))
+        && t.updatedAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /tasks/{taskId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validTask();
+      }
+
+      // areas, projects, sections, tags, filters, meta (settings, insights cache)
+      match /{collection}/{docId} {
+        allow read, write: if isOwner(uid) && collection != 'tasks';
+      }
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
